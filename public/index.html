@@ -94,16 +94,16 @@ label.inc input{width:auto;accent-color:var(--ink)}
 
 /* ---------- hoja A4 del informe (lo que va al PDF) ---------- */
 .page{width:794px;height:1123px;background:#fcfcfc;color:#2c2828;font-family:var(--font);display:flex;flex-direction:column}
-.ph{display:flex;justify-content:space-between;align-items:center;padding:36px 48px 0}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:28px 48px 0}
 .ph .wordmark{font-size:22px}
 .ph .eyebrow{font-size:10px}
-.hero{text-align:center;padding:26px 48px 8px}
+.hero{text-align:center;padding:16px 48px 4px}
 .hero .eyebrow{display:inline-block;color:#2c2828;font-size:11px;padding-bottom:8px;border-bottom:1px solid #d8d8d8}
-.hero h1{font-size:38px;margin-top:12px;line-height:1.1}
-.page .body{padding:18px 48px 24px;display:flex;flex-direction:column;gap:16px;flex:1}
-.pcard{background:#fff;border:1px solid #e8e8e8;border-radius:22px;padding:20px 24px}
+.hero h1{font-size:34px;margin-top:10px;line-height:1.1}
+.page .body{padding:14px 48px 16px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.pcard{background:#fff;border:1px solid #e8e8e8;border-radius:22px;padding:16px 22px}
 .pcard .pill{font-size:15px;padding:6px 20px}
-.pcard .head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.pcard .head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
 .pcard .head .chip{margin-left:auto}
 .chip{display:inline-block;background:#f4f4f4;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -129,13 +129,24 @@ label.inc input{width:auto;accent-color:var(--ink)}
 .legend .sw{width:12px;height:12px;border-radius:50%;margin-top:3px}
 .legend .pc{font-weight:800}
 .legend .fd{grid-column:2/4;color:#a3a3a3;font-weight:500;font-size:12px;margin-top:-5px}
-.textblock{white-space:pre-wrap;font-size:15px;font-weight:500;line-height:1.6}
+.textblock{white-space:pre-wrap;font-size:calc(15px * var(--k, 1));font-weight:500;line-height:1.6}
 .textblock.empty{color:#a3a3a3}
 .ticklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
-.ticklist li{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:14px;font-weight:600;line-height:1.4}
+.ticklist li{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:calc(14px * var(--k, 1));font-weight:600;line-height:1.4}
 .tick{width:22px;height:22px;border-radius:50%;background:#f4c93c;display:grid;place-items:center}
 .tick svg{width:11px;height:11px}
 .guia{display:flex;flex-direction:column;gap:14px}
+.ticklist.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+.ticklist.cols li{font-size:calc(12.5px * var(--k, 1));grid-template-columns:20px 1fr;gap:9px}
+.ticklist.cols .tick{width:20px;height:20px}
+.ejs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ejs .ticklist.ej{gap:7px}
+.ejs .ticklist.ej li{font-size:calc(12px * var(--k, 1));grid-template-columns:20px 1fr;gap:8px}
+.ejs .tick{width:20px;height:20px}
+.notas-cli{white-space:pre-wrap;font-size:calc(17px * var(--k, 1));font-weight:500;line-height:1.7;min-height:200px}
+.firma{margin-top:36px;padding-top:14px;border-top:1px solid #e8e8e8;display:flex;justify-content:space-between;align-items:baseline}
+.firma b{font-size:18px;font-weight:800;font-style:italic}
+.firma span{font-size:12px;color:#a3a3a3;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .guia.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .guia .pcard{padding:16px 20px}
 .guia.two .pcard{padding:13px 16px}
@@ -158,6 +169,7 @@ label.inc input{width:auto;accent-color:var(--ink)}
 .band .site{margin-left:auto;font-size:10px;font-weight:600;letter-spacing:.24em;color:#bdbdbd}
 .band .pg{font-size:38px;font-weight:400;margin-left:22px}
 
+.overflow-warn{background:#fdecec;color:var(--bad);border-radius:12px;padding:8px 14px;font-size:13px;font-weight:600;text-align:center}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;max-width:calc(100% - 32px)}
 .toast.show{opacity:1}
 .toast.err{background:var(--bad)}
@@ -227,9 +239,20 @@ label.inc input{width:auto;accent-color:var(--ink)}
     </div>
 
     <div class="card">
-      <h2><span class="n">6</span>Modelos de plato</h2>
+      <h2><span class="n">6</span>Recomendaciones</h2>
+      <textarea data-k="recomendaciones" rows="5" placeholder="Ej.: preparar las viandas el domingo, llevar una fruta al gimnasio, no saltear el desayuno"></textarea>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">7</span>Notas para el cliente</h2>
+      <textarea data-k="notasCliente" rows="5" placeholder="Un mensaje personal de la nutricionista para el cliente. Si queda vacío, no sale en el PDF."></textarea>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">8</span>Modelos de plato</h2>
       <label class="inc"><input type="checkbox" id="incModelos">Incluir los modelos al final del PDF</label>
-      <label>Ejemplo de almuerzo o cena completo<textarea data-k="ejAC" rows="5"></textarea></label>
+      <label>Ejemplo de almuerzo completo<textarea data-k="ejAlm" rows="5"></textarea></label>
+      <label style="margin-top:10px">Ejemplo de cena completa<textarea data-k="ejCena" rows="5"></textarea></label>
       <label style="margin-top:10px">Ejemplo de merienda completa<textarea data-k="ejDM" rows="5"></textarea></label>
       <div class="hint-s">Una línea por ítem. Lo que va antes de los dos puntos sale en negrita.</div>
       <div id="modelos"></div>
@@ -238,6 +261,7 @@ label.inc input{width:auto;accent-color:var(--ink)}
 
   <section class="preview">
     <div class="eyebrow">Vista previa · así sale el PDF</div>
+    <div class="overflow-warn" id="overflowWarn" hidden></div>
     <div class="pages" id="pages">
       <div class="sheet-wrap"><div class="page" id="page1">
         <div class="ph"><span class="wordmark">Kingblack<sup>®</sup></span><span class="eyebrow" id="rTag1">Asesoramiento nutricional</span></div>
@@ -272,8 +296,9 @@ label.inc input{width:auto;accent-color:var(--ink)}
         <div class="hero"><div class="eyebrow">Plan alimentario</div><h1>Hábitos para entrenar mejor</h1></div>
         <div class="body">
           <div class="pcard"><div class="head"><span class="pill">Desayuno y merienda</span></div><div class="textblock" id="rDesayuno"></div></div>
-          <div class="pcard"><div class="head"><span class="pill">Pautas</span></div><ul class="ticklist" id="rPautas"></ul></div>
+          <div class="pcard"><div class="head"><span class="pill">Pautas</span></div><ul class="ticklist cols" id="rPautas"></ul></div>
           <div class="pcard"><div class="head"><span class="pill">Indicaciones</span></div><div class="textblock" id="rNotas"></div></div>
+          <div class="pcard"><div class="head"><span class="pill">Recomendaciones</span></div><div class="textblock" id="rRecom"></div></div>
         </div>
         <div class="band"><img src="logo.png" alt=""><div class="slogan">Sentite bien, <em>sentite como en casa.</em></div><span class="site">KINGBLACK.COM.AR</span><span class="pg">2.</span></div>
       </div></div>
@@ -282,7 +307,10 @@ label.inc input{width:auto;accent-color:var(--ink)}
         <div class="ph"><span class="wordmark">Kingblack<sup>®</sup></span><span class="eyebrow">Modelo · Lic. Girgenti Nora Vanesa</span></div>
         <div class="hero"><div class="eyebrow">Modelo de plato</div><h1>Almuerzos y cenas</h1></div>
         <div class="body"><div class="guia" id="rGuiaAC"></div>
-          <div class="pcard"><div class="head"><span class="pill">Ejemplo</span><span class="chip">Almuerzo o cena completo</span></div><ul class="ticklist ej" id="rEjAC"></ul></div></div>
+          <div class="ejs">
+            <div class="pcard"><div class="head"><span class="pill">Almuerzo</span><span class="chip">Ejemplo completo</span></div><ul class="ticklist ej" id="rEjAlm"></ul></div>
+            <div class="pcard"><div class="head"><span class="pill">Cena</span><span class="chip">Ejemplo completo</span></div><ul class="ticklist ej" id="rEjCena"></ul></div>
+          </div></div>
         <div class="band"><img src="logo.png" alt=""><div class="slogan">Sentite bien, <em>sentite como en casa.</em></div><span class="site">KINGBLACK.COM.AR</span><span class="pg">3.</span></div>
       </div></div>
 
@@ -295,6 +323,18 @@ label.inc input{width:auto;accent-color:var(--ink)}
           <div class="opcionales" id="rOpcionales"></div>
         </div>
         <div class="band"><img src="logo.png" alt=""><div class="slogan">Sentite bien, <em>sentite como en casa.</em></div><span class="site">KINGBLACK.COM.AR</span><span class="pg">4.</span></div>
+      </div></div>
+
+      <div class="sheet-wrap"><div class="page" id="pageNotas">
+        <div class="ph"><span class="wordmark">Kingblack<sup>®</sup></span><span class="eyebrow">Asesoramiento nutricional</span></div>
+        <div class="hero"><div class="eyebrow">De tu nutricionista</div><h1>Notas para vos</h1></div>
+        <div class="body">
+          <div class="pcard"><div class="head"><span class="pill">Notas</span></div>
+            <div class="notas-cli" id="rNotasCli"></div>
+            <div class="firma"><b id="rFirma"></b><span id="rFirmaFecha"></span></div>
+          </div>
+        </div>
+        <div class="band"><img src="logo.png" alt=""><div class="slogan">Sentite bien, <em>sentite como en casa.</em></div><span class="site">KINGBLACK.COM.AR</span><span class="pg">5.</span></div>
       </div></div>
     </div>
   </section>
@@ -329,11 +369,16 @@ const MODELS = {
 };
 const MEALS = { almuerzo: { name: 'Almuerzo', model: 'ac' }, cena: { name: 'Cena', model: 'ac' } };
 const EJEMPLOS = {
-  ejAC: 'Vegetales (½ plato): ensalada de lechuga, tomate y zanahoria + zapallitos al horno\n'
-    + 'Proteína (¼ plato): 1 pechuga de pollo a la plancha o 1 filet de merluza al horno\n'
-    + 'Carbohidratos (¼ plato): ½ taza de arroz integral o 1 papa mediana al horno\n'
+  ejAlm: 'Vegetales (½ plato): ensalada de lechuga, tomate y zanahoria + zapallitos al horno\n'
+    + 'Proteína (¼ plato): 1 pechuga de pollo a la plancha\n'
+    + 'Carbohidratos (¼ plato): ½ taza de arroz integral\n'
     + 'Grasas saludables: 1 cda. de aceite de oliva para condimentar\n'
     + 'Bebida y postre: agua + 1 fruta fresca',
+  ejCena: 'Vegetales (½ plato): calabaza y brócoli al vapor + ensalada de hojas verdes\n'
+    + 'Proteína (¼ plato): 1 filet de merluza al horno\n'
+    + 'Carbohidratos (¼ plato): 1 batata chica al horno\n'
+    + 'Grasas saludables: 1 cda. de aceite de oliva para condimentar\n'
+    + 'Bebida y postre: agua + gelatina light con fruta',
   ejDM: 'Fruta: frutillas y ½ banana en rodajas\n'
     + 'Proteína: 1 pote de yogur natural\n'
     + 'Carbohidratos: 3 cdas. de avena o granola\n'
@@ -369,7 +414,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 function blankPlate(model) { return { ...MODELS[model].pct, f_veg: '', f_pro: '', f_hid: '', f_gra: '' }; }
 function blank() {
   return { nombre: '', apellido: '', edad: '', fecha: today(), peso: '', altura: '', objetivo: 'Descenso de peso', profesional: 'Lic. Girgenti Nora Vanesa',
-    desayuno: '', notas: '', modelos: true, pautas: PAUTAS.map(() => true), almuerzo: blankPlate('ac'), cena: blankPlate('ac'), ...EJEMPLOS };
+    desayuno: '', notas: '', recomendaciones: '', notasCliente: '', modelos: true, pautas: PAUTAS.map(() => true), almuerzo: blankPlate('ac'), cena: blankPlate('ac'), ...EJEMPLOS };
 }
 
 const KEY = 'kb-nutricion-borrador';
@@ -551,21 +596,46 @@ function render() {
     const i = l.indexOf(':');
     return `<li>${TICK}<span>${i > 0 ? `<b>${esc(l.slice(0, i + 1))}</b>${esc(l.slice(i + 1))}` : esc(l)}</span></li>`;
   }).join('');
-  $('rEjAC').innerHTML = ejemplo(S.ejAC);
+  $('rEjAlm').innerHTML = ejemplo(S.ejAlm);
+  $('rEjCena').innerHTML = ejemplo(S.ejCena);
   $('rEjDM').innerHTML = ejemplo(S.ejDM);
   const guia = m => CATS.map(c => `<div class="pcard"><div class="gh"><span class="sw" style="background:${c.color}"></span><b>${c.title}</b></div><div class="why">${c.why}</div><p>${esc(m[c.k].join(', '))}.</p></div>`).join('');
   $('rGuiaAC').innerHTML = guia(MODELS.ac);
   $('rGuiaDM').innerHTML = guia(MODELS.dm);
   $('rOpcionales').innerHTML = MODELS.dm.opcionales.map(([t, v]) => `<div><b>${t}</b>${v}</div>`).join('');
-  document.querySelectorAll('.model-page').forEach(el => { el.hidden = !S.modelos; });
+  const ids = pageIds();
+  document.querySelectorAll('.page').forEach(pg => {
+    const n = ids.indexOf(pg.id);
+    pg.parentElement.hidden = n < 0;
+    pg.querySelector('.pg').textContent = (n + 1) + '.';
+  });
 
   const tb = (id, txt, ph) => { $(id).textContent = txt || ph; $(id).classList.toggle('empty', !txt); };
   tb('rDesayuno', S.desayuno, 'Sin indicaciones cargadas.');
   tb('rNotas', S.notas, 'Sin indicaciones adicionales.');
+  tb('rRecom', S.recomendaciones, 'Sin recomendaciones adicionales.');
+  $('rNotasCli').textContent = S.notasCliente;
+  $('rFirma').textContent = S.profesional || '';
+  $('rFirmaFecha').textContent = fmtFecha(S.fecha);
   $('rPautas').innerHTML = PAUTAS.filter((_, i) => S.pautas[i]).map(p => `<li>${TICK}<span>${esc(p)}</span></li>`).join('');
+  fitPages();
   fitPreview();
 }
 
+// Si el texto de una hoja no entra, achica la letra de a poco (hasta 70 %); si aun así no entra, avisa.
+function fitPages() {
+  const cortadas = [];
+  pageIds().forEach((id, i) => {
+    const pg = $(id), body = pg.querySelector('.body');
+    let k = 1;
+    pg.style.setProperty('--k', k);
+    while (body.scrollHeight > body.clientHeight && k > 0.7) { k = +(k - 0.05).toFixed(2); pg.style.setProperty('--k', k); }
+    if (body.scrollHeight > body.clientHeight) cortadas.push(i + 1);
+  });
+  $('overflowWarn').hidden = !cortadas.length;
+  $('overflowWarn').textContent = cortadas.length
+    ? `Hay demasiado texto en la hoja ${cortadas.join(' y ')}: se va a cortar en el PDF. Acortá los textos.` : '';
+}
 function fitPreview() {
   const pages = $('pages'), avail = pages.parentElement.clientWidth;
   const k = Math.min(1, avail / 794);
@@ -579,14 +649,17 @@ function fileName() {
   const n = [S.apellido, S.nombre].filter(Boolean).join(' ').trim() || 'Cliente';
   return `Nutricion - ${n} - ${S.fecha || today()}.pdf`;
 }
+// Hojas que van al PDF: los modelos son opcionales y la de notas sale solo si hay algo escrito.
+function pageIds() {
+  return ['page1', 'page2', ...(S.modelos ? ['page3', 'page4'] : []), ...(S.notasCliente.trim() ? ['pageNotas'] : [])];
+}
 async function buildPdf() {
   await document.fonts.ready;
   const pages = $('pages'), prev = pages.style.transform;
   pages.style.transform = 'none';
   try {
     const pdf = new jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
-    const ids = ['page1', 'page2', ...(S.modelos ? ['page3', 'page4'] : [])];
-    for (const [i, id] of ids.entries()) {
+    for (const [i, id] of pageIds().entries()) {
       const canvas = await html2canvas($(id), { scale: 2, backgroundColor: '#fcfcfc', useCORS: true });
       if (i) pdf.addPage();
       pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297);

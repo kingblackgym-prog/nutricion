@@ -25,13 +25,17 @@ se sacó a pedido (no se pudo configurar Gmail). No hay base de datos ni servido
 3. **Ejemplos de desayuno y merienda** (texto libre).
 4. **Pautas generales** (13 casillas, todas marcadas por defecto) — salen de la hoja original en papel.
 5. **Indicaciones personalizadas** (texto libre).
-6. **Modelos de plato** (de las láminas de la nutricionista): listas de alimentos por grupo para
-   *Almuerzos y cenas* y *Desayunos y meriendas*, opcionales (infusiones, endulzantes, especias) y dos
-   **ejemplos completos editables** (almuerzo/cena y merienda). Una casilla decide si van al PDF.
+6. **Recomendaciones** (texto libre; en el PDF va debajo de Indicaciones).
+7. **Notas para el cliente** (mensaje personal de la nutricionista; hoja propia al final del PDF,
+   firmada con el nombre del profesional y la fecha, **solo si tiene texto**).
+8. **Modelos de plato** (de las láminas de la nutricionista): listas de alimentos por grupo para
+   *Almuerzos y cenas* y *Desayunos y meriendas*, opcionales (infusiones, endulzantes, especias) y
+   **ejemplos completos editables por separado**: almuerzo, cena y merienda. Una casilla decide si van al PDF.
 
 **PDF** (A4, se genera en el navegador con html2canvas + jsPDF):
-hoja 1 datos + IMC + platos · hoja 2 desayuno/merienda + pautas + indicaciones ·
-hojas 3 y 4 modelos de almuerzos/cenas y desayunos/meriendas (opcionales).
+hoja 1 datos + IMC + platos · hoja 2 desayuno/merienda + pautas (2 columnas) + indicaciones + recomendaciones ·
+hojas 3 y 4 modelos de almuerzos/cenas (con ejemplo de almuerzo y de cena lado a lado) y desayunos/meriendas
+(opcionales) · última hoja "Notas para vos" (si hay notas). `pageIds()` decide qué hojas van y numera las franjas.
 Nombre del archivo: `Nutricion - Apellido Nombre - AAAA-MM-DD.pdf`.
 
 ## Archivos
@@ -86,7 +90,10 @@ sobre cada porción.
   Las cards del PDF usan solo borde.
 - El slogan de la franja necesita `white-space:nowrap` (la cursiva sintética se mide distinto y se corta).
 - La vista previa está escalada con `transform`; `buildPdf()` lo saca antes de capturar y lo vuelve a poner.
-- Las hojas miden 794×1123 px (A4 a 96 dpi). Si agregás contenido, verificá que `.page .body` no desborde.
+- Las hojas miden 794×1123 px (A4 a 96 dpi). `fitPages()` achica la letra de los textos de una hoja
+  (variable CSS `--k`, hasta 70 %) si no entra, y si aun así no entra muestra un aviso rojo en la vista previa.
+  Para medir si una hoja desborda usá `body.scrollHeight - body.clientHeight` de `.page .body`
+  (tiene `min-height:0`); mirar la captura no alcanza para ver cortes chicos.
 
 ## Reglas
 
