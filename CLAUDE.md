@@ -34,7 +34,7 @@ se sacó a pedido (no se pudo configurar Gmail). No hay base de datos ni servido
    **ejemplos completos editables por separado**: almuerzo, cena y merienda. Una casilla decide si van al PDF.
 
 **PDF** (A4, se genera en el navegador con html2canvas + jsPDF):
-hoja 1 datos + IMC + platos · hoja 2 desayuno/merienda + pautas (2 columnas) + indicaciones + recomendaciones ·
+hoja 1 datos + IMC + plato del almuerzo · hoja 2 plato de la cena · hoja 3 desayuno/merienda + pautas (2 columnas) + indicaciones + recomendaciones ·
 hojas 3 y 4 modelos de almuerzos/cenas (con ejemplo de almuerzo y de cena lado a lado) y desayunos/meriendas
 (opcionales) · última hoja "Notas para vos" (si hay notas). `pageIds()` decide qué hojas van y numera las franjas.
 Nombre del archivo: `Nutricion - Apellido Nombre - AAAA-MM-DD.pdf`.

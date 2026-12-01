@@ -118,9 +118,10 @@ label.inc input{width:auto;accent-color:var(--ink)}
 .scale .names{display:flex;font-size:10px;color:#5b5656;margin-top:2px;font-weight:600}
 .scale .mark{position:absolute;top:0;transform:translateX(-50%);font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center}
 .scale .mark::after{content:'';width:3px;height:22px;background:#2c2828;border-radius:2px;margin-top:1px}
-.plates{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.plate{display:flex;flex-direction:column;align-items:center}
-.plate .head{align-self:stretch}
+.plate-row{display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:center}
+.plate-row .legend{margin:0;gap:12px}
+.plate-row .legend li{font-size:15px}
+.plate-row .legend .fd{font-size:13px;margin-top:-2px;line-height:1.4}
 .legend{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:8px;align-self:stretch}
 .legend li{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:start;font-size:13px;font-weight:600}
 .legend .sw{width:12px;height:12px;border-radius:50%;margin-top:3px}
@@ -283,12 +284,20 @@ label.inc input{width:auto;accent-color:var(--ink)}
               <div class="scale" id="rScale"></div>
             </div>
           </div>
-          <div class="plates">
-            <div class="pcard plate"><div class="head"><span class="pill">Almuerzo</span></div><canvas id="cvAlmuerzo"></canvas><ul class="legend" id="lgAlmuerzo"></ul></div>
-            <div class="pcard plate"><div class="head"><span class="pill">Cena</span></div><canvas id="cvCena"></canvas><ul class="legend" id="lgCena"></ul></div>
-          </div>
+          <div class="pcard"><div class="head"><span class="pill">Almuerzo</span><span class="chip">Distribución del plato</span></div>
+            <div class="plate-row"><canvas id="cvAlmuerzo"></canvas><ul class="legend" id="lgAlmuerzo"></ul></div></div>
         </div>
         <div class="band"><img src="logo.png" alt=""><div class="slogan">Sentite bien, <em>sentite como en casa.</em></div><span class="site">KINGBLACK.COM.AR</span><span class="pg">1.</span></div>
+      </div></div>
+
+      <div class="sheet-wrap"><div class="page" id="pageCena">
+        <div class="ph"><span class="wordmark">Kingblack<sup>®</sup></span><span class="eyebrow" id="rTagCena">Asesoramiento nutricional</span></div>
+        <div class="hero"><div class="eyebrow">Distribución del plato</div><h1>Cena</h1></div>
+        <div class="body">
+          <div class="pcard"><div class="head"><span class="pill">Cena</span><span class="chip" id="rNombreCena"></span></div>
+            <div class="plate-row"><canvas id="cvCena"></canvas><ul class="legend" id="lgCena"></ul></div></div>
+        </div>
+        <div class="band"><img src="logo.png" alt=""><div class="slogan">Sentite bien, <em>sentite como en casa.</em></div><span class="site">KINGBLACK.COM.AR</span><span class="pg">2.</span></div>
       </div></div>
 
       <div class="sheet-wrap"><div class="page" id="page2">
@@ -568,7 +577,8 @@ const big = (v, unit) => v ? `${esc(v)}<small>${unit}</small>` : '—';
 function render() {
   const nom = [S.nombre, S.apellido].filter(Boolean).join(' ');
   const tag = `Asesoramiento nutricional · ${(S.fecha || today()).slice(0, 4)}`;
-  $('rTag1').textContent = $('rTag2').textContent = tag;
+  $('rTag1').textContent = $('rTag2').textContent = $('rTagCena').textContent = tag;
+  $('rNombreCena').textContent = nom || 'Cliente';
   $('rNombre').textContent = nom || 'Nombre y apellido';
   $('rFecha').textContent = fmtFecha(S.fecha);
   $('rEdad').innerHTML = big(S.edad, 'años');
@@ -594,8 +604,8 @@ function render() {
      <div class="ticks">${bounds.map(b => `<span>${String(b).replace('.', ',')}</span>`).join('')}</div>
      <div class="names">${['Bajo', 'Normal', 'Sobrepeso', 'Obesidad I', 'Obes. II+'].map((n, i) => `<span style="flex:${bounds[i + 1] - bounds[i]};text-align:center">${n}</span>`).join('')}</div>`;
 
-  drawPlate($('cvAlmuerzo'), S.almuerzo); $('lgAlmuerzo').innerHTML = legendHTML(S.almuerzo);
-  drawPlate($('cvCena'), S.cena); $('lgCena').innerHTML = legendHTML(S.cena);
+  drawPlate($('cvAlmuerzo'), S.almuerzo, 260); $('lgAlmuerzo').innerHTML = legendHTML(S.almuerzo);
+  drawPlate($('cvCena'), S.cena, 260); $('lgCena').innerHTML = legendHTML(S.cena);
   const ejemplo = txt => txt.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
     const i = l.indexOf(':');
     return `<li>${TICK}<span>${i > 0 ? `<b>${esc(l.slice(0, i + 1))}</b>${esc(l.slice(i + 1))}` : esc(l)}</span></li>`;
@@ -655,7 +665,7 @@ function fileName() {
 }
 // Hojas que van al PDF: los modelos son opcionales y la de notas sale solo si hay algo escrito.
 function pageIds() {
-  return ['page1', 'page2', ...(S.modelos ? ['page3', 'page4'] : []), ...(S.notasCliente.trim() ? ['pageNotas'] : [])];
+  return ['page1', 'pageCena', 'page2', ...(S.modelos ? ['page3', 'page4'] : []), ...(S.notasCliente.trim() ? ['pageNotas'] : [])];
 }
 async function buildPdf() {
   await document.fonts.ready;
