@@ -18,17 +18,18 @@ se sacó a pedido (no se pudo configurar Gmail). No hay base de datos ni servido
 
 1. **Datos del cliente:** nombre, apellido, edad, fecha, peso, altura → **IMC automático** con
    categoría OMS y color; objetivo; profesional (viene con "Lic. Girgenti Nora Vanesa").
-2. **Platos de almuerzo y cena** como gráficos de dona con % por grupo: Vegetales y frutas,
-   Proteínas, Carbohidratos, Grasas saludables. Al mover una porción las demás se reacomodan para
-   sumar 100 %. Debajo de cada grupo hay botones con los alimentos del modelo: tocarlos los agrega.
-   Botones "Usar % del modelo" (50/25/25/0) y "Copiar a cena".
-3. **Ejemplos de desayuno y merienda** (texto libre).
-4. **Pautas generales** (13 casillas, todas marcadas por defecto) — salen de la hoja original en papel.
-5. **Indicaciones personalizadas** (texto libre).
-6. **Recomendaciones** (texto libre; en el PDF va debajo de Indicaciones).
-7. **Notas para el cliente** (mensaje personal de la nutricionista; hoja propia al final del PDF,
+2–3. **Almuerzo** y **Cena**, cada uno en su propia sección (no pestañas): plato como gráfico de dona
+   con % por grupo (Vegetales y frutas, Proteínas, Carbohidratos, Grasas saludables). Al mover una
+   porción las demás se reacomodan para sumar 100 %. Debajo de cada grupo hay botones con los
+   alimentos del modelo: tocarlos los agrega. Botón "Usar % del modelo" (50/25/25/0) en cada uno y
+   "Copiar a cena" en el almuerzo. En el código, cada `.plate-ctrl[data-meal]` maneja su plato.
+4. **Ejemplos de desayuno y merienda** (texto libre).
+5. **Pautas generales** (13 casillas, todas marcadas por defecto) — salen de la hoja original en papel.
+6. **Indicaciones personalizadas** (texto libre).
+7. **Recomendaciones** (texto libre; en el PDF va debajo de Indicaciones).
+8. **Notas para el cliente** (mensaje personal de la nutricionista; hoja propia al final del PDF,
    firmada con el nombre del profesional y la fecha, **solo si tiene texto**).
-8. **Modelos de plato** (de las láminas de la nutricionista): listas de alimentos por grupo para
+9. **Modelos de plato** (de las láminas de la nutricionista): listas de alimentos por grupo para
    *Almuerzos y cenas* y *Desayunos y meriendas*, opcionales (infusiones, endulzantes, especias) y
    **ejemplos completos editables por separado**: almuerzo, cena y merienda. Una casilla decide si van al PDF.
 

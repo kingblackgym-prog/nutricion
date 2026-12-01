@@ -65,9 +65,6 @@ textarea{resize:vertical;min-height:80px}
 .cat input[type=range]{grid-column:2/4;padding:0;background:none;border:0;accent-color:var(--ink)}
 .cat input.foods{grid-column:2/4;font-size:13px;padding:7px 10px}
 .total{font-size:12px;color:var(--muted);margin-top:10px}
-.tabs{display:flex;gap:6px;margin-bottom:16px}
-.tabs button{flex:1;padding:8px}
-.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-style:italic;font-weight:900;text-transform:uppercase}
 
 .checks{display:flex;flex-direction:column;gap:8px}
 .checks label{flex-direction:row;align-items:flex-start;gap:10px;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
@@ -81,7 +78,7 @@ label.inc input{width:auto;accent-color:var(--ink)}
 .model .grp .t .sw{width:10px;height:10px;border-radius:50%}
 .model .grp p{margin:3px 0 0 18px;font-size:12.5px;color:var(--ink2);line-height:1.45}
 .hint-s{font-size:12px;color:var(--muted);margin-top:6px}
-.plate-tools{display:flex;gap:6px;margin:-6px 0 14px}
+.plate-tools{display:flex;gap:6px;margin:-4px 0 14px}
 .plate-tools button{padding:6px 12px;font-size:12px}
 .foods-chips{grid-column:2/4;display:flex;flex-wrap:wrap;gap:5px}
 .food{padding:3px 10px;font-size:12px;font-weight:600;border-width:1px;background:var(--chip);border-color:transparent}
@@ -213,43 +210,46 @@ label.inc input{width:auto;accent-color:var(--ink)}
     </div>
 
     <div class="card">
-      <h2><span class="n">2</span>Platos: almuerzo y cena</h2>
-      <div class="tabs" role="tablist">
-        <button role="tab" data-meal="almuerzo" aria-selected="true">Almuerzo</button>
-        <button role="tab" data-meal="cena" aria-selected="false">Cena</button>
-      </div>
-      <div class="plate-tools"><button id="useModel">Usar % del modelo</button><button id="copyPlate" title="Copiar el plato del almuerzo a la cena">Copiar a cena</button></div>
-      <div class="plate-ctrl" id="plateCtrl"></div>
-      <div class="total" id="plateTotal"></div>
+      <h2><span class="n">2</span>Almuerzo</h2>
+      <div class="plate-tools"><button data-act="model" data-meal="almuerzo">Usar % del modelo</button><button data-act="copy" title="Copiar el plato del almuerzo a la cena">Copiar a cena</button></div>
+      <div class="plate-ctrl" data-meal="almuerzo"></div>
+      <div class="total" data-total="almuerzo"></div>
     </div>
 
     <div class="card">
-      <h2><span class="n">3</span>Ejemplos de desayuno y merienda</h2>
+      <h2><span class="n">3</span>Cena</h2>
+      <div class="plate-tools"><button data-act="model" data-meal="cena">Usar % del modelo</button></div>
+      <div class="plate-ctrl" data-meal="cena"></div>
+      <div class="total" data-total="cena"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">4</span>Ejemplos de desayuno y merienda</h2>
       <textarea data-k="desayuno" rows="4" placeholder="Ej.: bowl de yogur natural con avena, frutillas, banana y semillas de chía + infusión"></textarea>
     </div>
 
     <div class="card">
-      <h2><span class="n">4</span>Pautas generales</h2>
+      <h2><span class="n">5</span>Pautas generales</h2>
       <div class="checks" id="pautas"></div>
     </div>
 
     <div class="card">
-      <h2><span class="n">5</span>Indicaciones personalizadas</h2>
+      <h2><span class="n">6</span>Indicaciones personalizadas</h2>
       <textarea data-k="notas" rows="5" placeholder="Indicaciones específicas para este cliente"></textarea>
     </div>
 
     <div class="card">
-      <h2><span class="n">6</span>Recomendaciones</h2>
+      <h2><span class="n">7</span>Recomendaciones</h2>
       <textarea data-k="recomendaciones" rows="5" placeholder="Ej.: preparar las viandas el domingo, llevar una fruta al gimnasio, no saltear el desayuno"></textarea>
     </div>
 
     <div class="card">
-      <h2><span class="n">7</span>Notas para el cliente</h2>
+      <h2><span class="n">8</span>Notas para el cliente</h2>
       <textarea data-k="notasCliente" rows="5" placeholder="Un mensaje personal de la nutricionista para el cliente. Si queda vacío, no sale en el PDF."></textarea>
     </div>
 
     <div class="card">
-      <h2><span class="n">8</span>Modelos de plato</h2>
+      <h2><span class="n">9</span>Modelos de plato</h2>
       <label class="inc"><input type="checkbox" id="incModelos">Incluir los modelos al final del PDF</label>
       <label>Ejemplo de almuerzo completo<textarea data-k="ejAlm" rows="5"></textarea></label>
       <label style="margin-top:10px">Ejemplo de cena completa<textarea data-k="ejCena" rows="5"></textarea></label>
@@ -421,7 +421,6 @@ const KEY = 'kb-nutricion-borrador';
 let S;
 try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || 'null') || {}); } catch { S = blank(); }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
-let meal = 'almuerzo';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -450,33 +449,33 @@ function bindFields() {
 }
 
 const foodList = s => s.split(',').map(x => x.trim()).filter(Boolean);
-function chipsHTML(c) {
+const plateBox = meal => document.querySelector(`.plate-ctrl[data-meal="${meal}"]`);
+function chipsHTML(meal, c) {
   const sel = foodList(S[meal]['f_' + c.k]).map(x => x.toLowerCase());
   return MODELS[MEALS[meal].model][c.k].map(f =>
     `<button type="button" class="food" data-food="${esc(f)}" aria-pressed="${sel.includes(f.toLowerCase())}">${esc(f)}</button>`).join('');
 }
-function buildPlateCtrl() {
+function buildPlateCtrl(meal) {
   const P = S[meal];
-  $('plateCtrl').innerHTML = CATS.map(c => `
+  plateBox(meal).innerHTML = CATS.map(c => `
     <div class="cat" data-c="${c.k}">
       <span class="sw" style="background:${c.color}"></span>
       <span class="name">${c.name}</span>
       <input type="number" min="0" max="100" step="5" value="${P[c.k]}" aria-label="${c.name} %">
       <input type="range" min="0" max="100" step="5" value="${P[c.k]}" aria-label="${c.name} %">
-      <div class="foods-chips">${chipsHTML(c)}</div>
+      <div class="foods-chips">${chipsHTML(meal, c)}</div>
       <input class="foods" placeholder="Tocá los alimentos de arriba o escribí otros" value="${esc(P['f_' + c.k])}" aria-label="Alimentos de ${c.name}">
     </div>`).join('');
-  document.querySelectorAll('.tabs [data-meal]').forEach(b => b.setAttribute('aria-selected', b.dataset.meal === meal));
-  $('copyPlate').hidden = meal !== 'almuerzo';
-  updateTotal();
+  updateTotal(meal);
 }
-function refreshChips(row) {
+const buildPlates = () => Object.keys(MEALS).forEach(buildPlateCtrl);
+function refreshChips(meal, row) {
   const c = CATS.find(x => x.k === row.dataset.c);
-  row.querySelector('.foods-chips').innerHTML = chipsHTML(c);
+  row.querySelector('.foods-chips').innerHTML = chipsHTML(meal, c);
 }
 
 // Al mover una categoría, las demás se reparten el resto en proporción, así el plato siempre suma 100 %.
-function setPct(k, v) {
+function setPct(meal, k, v) {
   const P = S[meal];
   v = Math.max(0, Math.min(100, Math.round(v / 5) * 5));
   const others = CATS.map(c => c.k).filter(x => x !== k);
@@ -485,44 +484,49 @@ function setPct(k, v) {
   others.forEach(x => { P[x] = sum ? Math.round(P[x] * rest / sum / 5) * 5 : Math.round(rest / others.length / 5) * 5; });
   const diff = 100 - CATS.reduce((a, c) => a + P[c.k], 0);
   if (diff) { const big = others.reduce((a, x) => (P[x] > P[a] ? x : a), others[0]); P[big] = Math.max(0, P[big] + diff); }
-  document.querySelectorAll('#plateCtrl .cat').forEach(row => {
+  plateBox(meal).querySelectorAll('.cat').forEach(row => {
     const val = P[row.dataset.c];
     row.querySelector('input[type=number]').value = val;
     row.querySelector('input[type=range]').value = val;
   });
-  updateTotal(); save(); render();
+  updateTotal(meal); save(); render();
 }
-function updateTotal() {
+function updateTotal(meal) {
   const P = S[meal];
-  $('plateTotal').textContent = `Total del plato: ${CATS.reduce((a, c) => a + P[c.k], 0)} %. Al mover una porción, las otras se ajustan solas.`;
+  document.querySelector(`[data-total="${meal}"]`).textContent =
+    `Total del plato: ${CATS.reduce((a, c) => a + P[c.k], 0)} %. Al mover una porción, las otras se ajustan solas.`;
 }
 
-$('plateCtrl').addEventListener('input', e => {
-  const row = e.target.closest('.cat'); if (!row) return;
-  if (e.target.classList.contains('foods')) { S[meal]['f_' + row.dataset.c] = e.target.value; refreshChips(row); save(); render(); return; }
-  if (e.target.type === 'range') setPct(row.dataset.c, +e.target.value);
+document.querySelectorAll('.plate-ctrl').forEach(box => {
+  const meal = box.dataset.meal;
+  box.addEventListener('input', e => {
+    const row = e.target.closest('.cat'); if (!row) return;
+    if (e.target.classList.contains('foods')) { S[meal]['f_' + row.dataset.c] = e.target.value; refreshChips(meal, row); save(); render(); return; }
+    if (e.target.type === 'range') setPct(meal, row.dataset.c, +e.target.value);
+  });
+  box.addEventListener('change', e => {
+    const row = e.target.closest('.cat');
+    if (row && e.target.type === 'number') setPct(meal, row.dataset.c, +e.target.value || 0);
+  });
+  // Tocar un alimento del modelo lo agrega o lo quita de la lista del grupo.
+  box.addEventListener('click', e => {
+    const chip = e.target.closest('.food'); if (!chip) return;
+    const row = chip.closest('.cat'), key = 'f_' + row.dataset.c, f = chip.dataset.food;
+    const list = foodList(S[meal][key]);
+    const i = list.findIndex(x => x.toLowerCase() === f.toLowerCase());
+    i >= 0 ? list.splice(i, 1) : list.push(f);
+    S[meal][key] = list.join(', ');
+    row.querySelector('input.foods').value = S[meal][key];
+    refreshChips(meal, row); save(); render();
+  });
 });
-// Tocar un alimento del modelo lo agrega o lo quita de la lista del grupo.
-$('plateCtrl').addEventListener('click', e => {
-  const chip = e.target.closest('.food'); if (!chip) return;
-  const row = chip.closest('.cat'), key = 'f_' + row.dataset.c, f = chip.dataset.food;
-  const list = foodList(S[meal][key]);
-  const i = list.findIndex(x => x.toLowerCase() === f.toLowerCase());
-  i >= 0 ? list.splice(i, 1) : list.push(f);
-  S[meal][key] = list.join(', ');
-  row.querySelector('input.foods').value = S[meal][key];
-  refreshChips(row); save(); render();
+document.querySelectorAll('[data-act="model"]').forEach(b => b.addEventListener('click', () => {
+  Object.assign(S[b.dataset.meal], MODELS[MEALS[b.dataset.meal].model].pct);
+  save(); buildPlateCtrl(b.dataset.meal); render(); toast('Porcentajes del modelo aplicados');
+}));
+document.querySelector('[data-act="copy"]').addEventListener('click', () => {
+  S.cena = { ...S.almuerzo }; save(); buildPlateCtrl('cena'); render(); toast('Plato del almuerzo copiado a la cena');
 });
-$('useModel').addEventListener('click', () => {
-  Object.assign(S[meal], MODELS[MEALS[meal].model].pct);
-  save(); buildPlateCtrl(); render(); toast('Porcentajes del modelo aplicados');
-});
-$('plateCtrl').addEventListener('change', e => {
-  const row = e.target.closest('.cat');
-  if (row && e.target.type === 'number') setPct(row.dataset.c, +e.target.value || 0);
-});
-document.querySelectorAll('.tabs [data-meal]').forEach(b => b.addEventListener('click', () => { meal = b.dataset.meal; buildPlateCtrl(); }));
-$('copyPlate').addEventListener('click', () => { S.cena = { ...S.almuerzo }; save(); render(); toast('Plato del almuerzo copiado a la cena'); });
 
 /* ---------- gráfico del plato (dona dibujada en canvas) ---------- */
 function drawPlate(cv, P, size = 230) {
@@ -681,10 +685,10 @@ $('btnPdf').addEventListener('click', e => check() && busy(e.currentTarget, asyn
 
 $('btnNuevo').addEventListener('click', () => {
   if (!confirm('¿Empezar un informe nuevo? Se borran los datos cargados.')) return;
-  S = blank(); save(); meal = 'almuerzo';
+  S = blank(); save();
   document.querySelectorAll('[data-k]').forEach(el => { el.value = S[el.dataset.k] ?? ''; });
   document.querySelectorAll('#pautas input').forEach(el => { el.checked = true; });
-  buildPlateCtrl(); render();
+  buildPlates(); render();
 });
 
 let tt;
@@ -693,7 +697,7 @@ function toast(msg, err) {
   clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 3500);
 }
 
-bindFields(); buildPlateCtrl(); render();
+bindFields(); buildPlates(); render();
 document.fonts.ready.then(render);
 </script>
 <script>document.querySelectorAll('[data-logo]').forEach(i => { i.src = 'data:image/png;base64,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'; });</script>
